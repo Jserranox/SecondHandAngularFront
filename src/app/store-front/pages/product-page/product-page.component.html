@@ -1,0 +1,53 @@
+
+@if ( productResource.isLoading() ) {
+  <div class="flex justify-center items-center h-screen">
+    <span class="loafing loading-spinner loading-lg"></span>
+  </div>
+}
+
+@if ( productResource.hasValue() ) {
+
+  <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 gap-3 mt-5">
+
+    <!-- Images -->
+
+      <product-carousel [images]="productResource.value().images" />
+
+    <!--  -->
+
+    <div>
+      <h2 class="text-2xl font-bold font-montserrat">
+        {{ productResource.value().title }}
+      </h2>
+
+      <div class="divider"></div>
+
+      <p class="w-full">
+        Precio: {{ productResource.value().price }} USD
+      </p>
+
+      <p class=" w-full my-5">
+        {{ productResource.value().description }}
+      </p>
+
+      <div class="flex justify-center my-5 w-full">
+        @for ( sizes of productResource.value().sizes; track $index) {
+          <button class="btn btn-square mx-0.5">
+            {{ sizes }}
+          </button>
+        }
+      </div>
+
+      <div class="flex justify-center my-2">
+        <button class="btn btn-outline btn-accent btn-wide font-montserrat">Agregar al carrito</button>
+      </div>
+
+      <div class="flex justify-center my-2">
+        <button class="btn btn-wide font-montserrat">Comprar Ahora</button>
+      </div>
+
+    </div>
+
+  </div>
+
+}

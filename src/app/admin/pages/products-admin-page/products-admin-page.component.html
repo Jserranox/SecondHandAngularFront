@@ -1,0 +1,29 @@
+
+<h1 class="text-2xl font-bold font-montserrat-light text-black">Listado de productos</h1>
+<h3 class="text-lg">
+  Todos los productos
+  <span class="text-black font-montserrat-light">{{ adminProductsResource.value()?.count }}</span>
+</h3>
+
+<div class="divider"></div>
+
+<div class="flex gap-2 items-center h-20">
+  <shared-pagination
+    [pages]="adminProductsResource.value()?.pages ?? 0"
+    [currentPage]="PaginationService.currentPage()"
+  />
+
+  <select
+    class="select select-bordered font-bold w-32"
+    (change)="productsPerPage.set( +selectPerPage.value )"
+    #selectPerPage
+    >
+    <option class="font-bold" value="10">10</option>
+    <option class="font-bold" value="20">20</option>
+    <option class="font-bold" value="50">50</option>
+    <option class="font-bold" value="100">100</option>
+  </select>
+</div>
+
+<products-table [products]="adminProductsResource.value()?.products ?? []" />
+

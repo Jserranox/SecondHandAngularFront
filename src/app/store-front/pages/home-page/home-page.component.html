@@ -1,0 +1,27 @@
+<h1
+  class="text-3xl font-bold font-montserrat mt-5">
+  Todos los Productors de la pagina {{ paginationService.currentPage() }}
+</h1>
+<h2
+  class="text-xl font-montserrat-light mb-5">
+  Para todos los gustos
+</h2>
+
+<hr>
+
+
+<div
+  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-2 gap-3">
+
+  @for (product of productsResource.value()?.products; track $index) {
+    <store-front-card  [Product]="product" />
+  } @empty {
+    <p class="text-warning">No hay productos</p>
+  }
+
+</div>
+
+<shared-pagination
+  [pages]="productsResource.value()?.pages ?? 0"
+  [currentPage]="paginationService.currentPage()"
+/>

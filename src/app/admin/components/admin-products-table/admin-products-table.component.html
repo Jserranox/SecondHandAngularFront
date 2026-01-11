@@ -1,0 +1,80 @@
+
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>
+          check
+        </th>
+        <th>Titulo</th>
+        <th>Precio</th>
+        <th>Inventario</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row -->
+       @for (product of products(); track product.id ) {
+
+         <tr>
+           <th>
+             <label>
+               <input type="checkbox" class="checkbox" />
+             </label>
+           </th>
+           <td>
+             <div class="flex items-center gap-3">
+               <div class="avatar">
+                 <div class="mask mask-squircle h-12 w-12">
+                   <img
+                     [src]="product.images | ProductImage "
+                     [alt]="product.title" />
+                 </div>
+               </div>
+               <div>
+                 <a [routerLink]="['/admin/products', product.id]"
+                    class="font-bold hover:text-secondary transition-colors duration-300">{{ product.title }}</a>
+                 <div class="text-sm ">{{ product.sizes.join(", ") }}</div>
+               </div>
+             </div>
+           </td>
+           <td>
+            <div class="font-bold">
+              {{ product.price | currency }}
+            </div>
+           </td>
+           <td>
+
+              @if ( product.stock < 1 ) {
+                <span class="badge badge-error badge-sm">
+                    <P class="text-sm font-bold">agotado</P>
+                </span>
+              }
+              <!--  -->
+              @else if ( product.stock <= 5 ) {
+                <span class="badge badge-soft badge-error badge-sm">
+                  {{ product.stock }}
+                </span>
+              }
+              <!--  -->
+              @else if ( product.stock <= 10 ) {
+                <span class="badge badge-soft badge-warning badge-sm">
+                  {{ product.stock }}
+                </span>
+              }
+              <!--  -->
+              @else {
+                <span class="badge badge-soft badge-info badge-sm">
+                  {{ product.stock }}
+                </span>
+              }
+           </td>
+           <th>
+             <button [routerLink]="['/admin/products', product.id ]" class="btn btn-ghost btn-xs">detalles</button>
+           </th>
+         </tr>
+       }
+
+  </table>
+</div>

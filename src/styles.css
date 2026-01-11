@@ -1,0 +1,34 @@
+
+@font-face {
+
+font-family: Montserrat;
+src: url("../public/assets/fonts/montserrat/Montserrat-Medium.ttf");
+
+font-family: Montserrat-light;
+src: url("../public/assets/fonts/montserrat/Montserrat-Light.ttf");
+}
+
+
+@import "tailwindcss";
+@theme {
+
+--font-montserrat: "Montserrat", "sans-serif";
+--font-montserrat-light: "Montserrat-light", "sans-serif";
+}
+@layer utilities {
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+}
+@plugin "daisyui" {
+  themes: cupcake --default, cupcake --prefersdark, cupcake;
+}

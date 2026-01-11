@@ -1,0 +1,22 @@
+<h1
+  class="text-3xl font-bold font-montserrat mt-5">
+  Productors para {{ gender() }}s
+</h1>
+
+<div
+  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-2 gap-3">
+
+  @for (products of genderResource.value()?.products; track $index) {
+    <store-front-card [Product]="products" />
+  } @empty {
+    <p class="text-warning">
+      No hay Productos
+    </p>
+  }
+
+</div>
+
+<shared-pagination
+  [currentPage]="this.paginationService.currentPage()"
+  [pages]="genderResource.value()?.pages ?? 0"
+/>
